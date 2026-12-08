@@ -6,26 +6,26 @@ Les critères de réussite se posent au cadrage (CA01) ; la reprise par l'équip
 
 ## 1. Le pré-mortem
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| ES01 | Nous sommes dans six mois et le projet a échoué : que s'est-il passé ? | Les histoires d'échec, les signaux d'alerte et leurs parades | la personne |
-| ES02 | Imaginez que l'échec soit entièrement de notre fait : qu'avons-nous mal fait ? | Les erreurs à éviter de notre côté | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| ES01 | Nous sommes dans six mois et le projet a échoué : que s'est-il passé ? | Les histoires d'échec, les signaux d'alerte et leurs parades | la personne | ● |
+| ES02 | Imaginez que l'échec soit entièrement de notre fait : qu'avons-nous mal fait ? | Les erreurs à éviter de notre côté | la personne | ○ |
 
 ## 2. L'essai
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| ES03 | Acceptez-vous un essai de quelques jours sur des cas réels, sans aucun envoi à un client ? | Le feu vert et le périmètre de l'essai | la personne |
-| ES04 | Combien de clients servez-vous en ce moment, et lequel prendre comme pilote ? | Le client pilote du premier essai | la personne |
-| ES05 | Vos équipes valideraient-elles ce que l'agent prépare, avant tout envoi ? | Le niveau d'autonomie de l'agent | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| ES03 | Acceptez-vous un essai de quelques jours sur des cas réels, sans aucun envoi à un client ? | Le feu vert et le périmètre de l'essai | la personne | ★ |
+| ES04 | Combien de clients servez-vous en ce moment, et lequel prendre comme pilote ? | Le client pilote du premier essai | la personne | ● |
+| ES05 | Vos équipes valideraient-elles ce que l'agent prépare, avant tout envoi ? | Le niveau d'autonomie de l'agent | la personne | ★ |
 
 ## 3. Toucher à ce qui tourne
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| ES06 | Vos outils sont-ils stables aujourd'hui : tout fonctionne-t-il ? | Le moment où l'on peut y toucher | la personne |
-| ES07 | Votre prestataire peut-il modifier le site ou l'outil concerné, et sous quel délai ? | La faisabilité et le délai d'une correction chez un tiers | la personne |
-| ES08 | Acceptez-vous qu'on modifie une automatisation déjà en service ? | L'accord avant de toucher à ce qui tourne | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| ES06 | Vos outils sont-ils stables aujourd'hui : tout fonctionne-t-il ? | Le moment où l'on peut y toucher | la personne | ○ |
+| ES07 | Votre prestataire peut-il modifier le site ou l'outil concerné, et sous quel délai ? | La faisabilité et le délai d'une correction chez un tiers | la personne | ○ |
+| ES08 | Acceptez-vous qu'on modifie une automatisation déjà en service ? | L'accord avant de toucher à ce qui tourne | la personne | ● |
 
 ## Pièces à demander
 

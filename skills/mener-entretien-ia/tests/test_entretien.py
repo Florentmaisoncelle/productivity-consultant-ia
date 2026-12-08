@@ -286,9 +286,14 @@ class UneSeuleMaison(unittest.TestCase):
 
     def test_sabotage_un_doublon_dans_un_autre_sujet(self):
         ca01 = entretien.base("cadrage")[0]["question"]
-        self.remplacer("prospection.md", "| la personne |\n", "| la personne |\n| PR99 | "
-                       + ca01.upper().replace("É", "E") + " | Rien | la personne |\n")
+        self.remplacer("prospection.md", "| la personne | ★ |\n", "| la personne | ★ |\n| PR99 | "
+                       + ca01.upper().replace("É", "E") + " | Rien | la personne | ● |\n")
         self.assertTrue(any("même question que CA01" in e for e in self.ecarts()), self.ecarts())
+
+    def test_sabotage_une_question_sans_niveau(self):
+        """Florent, 08/12 : chaque question dit si elle est à poser (★), utile (●) ou seulement si on a le temps (○)."""
+        self.remplacer("prospection.md", "| la personne | ★ |\n", "| la personne |\n")
+        self.assertTrue(any("« Niveau » vaut ''" in e for e in self.ecarts()), self.ecarts())
 
     def test_sabotage_un_sujet_absent_de_l_index(self):
         f = self.base / "README.md"

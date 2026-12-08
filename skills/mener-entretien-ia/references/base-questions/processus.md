@@ -11,37 +11,37 @@ consultant la remplit lui-même (`auditer-processus/references/modeles.md`, rubr
 
 ## 1. Les huit questions d'automatisation
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| AP01 | Quel événement déclenche le processus, et quel résultat doit-il produire ? | Le déclencheur et le résultat attendu | la personne |
-| AP02 | Quelles étapes sont stables et répétitives, lesquelles exigent une décision humaine ? | Ce qui s'automatise, ce qui reste humain | la personne |
-| AP03 | Quels systèmes, comptes et droits faut-il lire ou modifier ? | Les accès et les branchements | la personne |
-| AP04 | Quel volume, quelle fréquence, quel niveau de criticité ? | Le dimensionnement et le niveau de contrôle | l'outil |
-| AP05 | Quelles erreurs sont acceptables, lesquelles doivent bloquer, et qui alerter ? | Les erreurs tolérées, les blocages, les alertes | la personne |
-| AP06 | Quelles données sensibles, règles de conformité ou validations humaines doivent encadrer l'IA ? | Les garde-fous de l'IA | la personne |
-| AP07 | Quel cas limite doit absolument fonctionner avant de généraliser ? | Le cas d'essai décisif | la personne |
-| AP08 | Qui maintiendra automatisations, prompts, modèles et accès après livraison ? | La maintenance | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| AP01 | Quel événement déclenche le processus, et quel résultat doit-il produire ? | Le déclencheur et le résultat attendu | la personne | ● |
+| AP02 | Quelles étapes sont stables et répétitives, lesquelles exigent une décision humaine ? | Ce qui s'automatise, ce qui reste humain | la personne | ★ |
+| AP03 | Quels systèmes, comptes et droits faut-il lire ou modifier ? | Les accès et les branchements | la personne | ○ |
+| AP04 | Quel volume, quelle fréquence, quel niveau de criticité ? | Le dimensionnement et le niveau de contrôle | l'outil | ○ |
+| AP05 | Quelles erreurs sont acceptables, lesquelles doivent bloquer, et qui alerter ? | Les erreurs tolérées, les blocages, les alertes | la personne | ★ |
+| AP06 | Quelles données sensibles, règles de conformité ou validations humaines doivent encadrer l'IA ? | Les garde-fous de l'IA | la personne | ● |
+| AP07 | Quel cas limite doit absolument fonctionner avant de généraliser ? | Le cas d'essai décisif | la personne | ● |
+| AP08 | Qui maintiendra automatisations, prompts, modèles et accès après livraison ? | La maintenance | la personne | ★ |
 
 ## 2. Décrire le travail réel
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| AP09 | Quel est le processus réel : les volumes, les cas fréquents, qui fait quoi aujourd'hui, avec quels outils ? | La solution à construire d'après le processus actuel | l'outil |
-| AP10 | Quelles réunions donnent lieu à un compte rendu, sont-elles enregistrées, et pour qui écrit-on les comptes rendus, à partir de quoi ? | Le périmètre d'une automatisation des comptes rendus | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| AP09 | Quel est le processus réel : les volumes, les cas fréquents, qui fait quoi aujourd'hui, avec quels outils ? | La solution à construire d'après le processus actuel | l'outil | ○ |
+| AP10 | Quelles réunions donnent lieu à un compte rendu, sont-elles enregistrées, et pour qui écrit-on les comptes rendus, à partir de quoi ? | Le périmètre d'une automatisation des comptes rendus | la personne | ● |
 
 ## 3. Simplifier d'abord
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| AP11 | Que perdrait-on si cette étape disparaissait, et qui en dépend ? | Supprimer l'étape plutôt que l'automatiser | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| AP11 | Que perdrait-on si cette étape disparaissait, et qui en dépend ? | Supprimer l'étape plutôt que l'automatiser | la personne | ★ |
 
 ## 4. Confier une étape à un agent
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| AP12 | Que doit faire l'agent, et pour qui ? | Le résultat attendu : une automatisation ou un agent | la personne |
-| AP13 | Quelles actions l'agent a-t-il le droit de faire, avec quels plafonds, et quand passe-t-il la main ? | Les limites de l'agent | la personne |
-| AP14 | Qui traitera les cas que l'agent passe, à l'aise avec quels outils, et quels jours ? | L'interface adaptée à la personne qui reprend | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| AP12 | Que doit faire l'agent, et pour qui ? | Le résultat attendu : une automatisation ou un agent | la personne | ● |
+| AP13 | Quelles actions l'agent a-t-il le droit de faire, avec quels plafonds, et quand passe-t-il la main ? | Les limites de l'agent | la personne | ● |
+| AP14 | Qui traitera les cas que l'agent passe, à l'aise avec quels outils, et quels jours ? | L'interface adaptée à la personne qui reprend | la personne | ○ |
 
 ## Pièces à demander
 

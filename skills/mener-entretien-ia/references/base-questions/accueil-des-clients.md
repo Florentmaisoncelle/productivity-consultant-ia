@@ -6,9 +6,9 @@ il grandit des questions qui auront servi.
 
 ## 1. La première réussite
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| AC01 | Quelle est la première réussite que votre client doit atteindre, en une phrase ? | Le message de bienvenue s'écrit autour d'elle | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| AC01 | Quelle est la première réussite que votre client doit atteindre, en une phrase ? | Le message de bienvenue s'écrit autour d'elle | la personne | ★ |
 
 ## Pièces à demander
 

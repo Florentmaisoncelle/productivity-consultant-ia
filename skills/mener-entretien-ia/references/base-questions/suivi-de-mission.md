@@ -6,23 +6,23 @@ le suivi en cours de route, la décision et le retour d'expérience à la fin. L
 
 ## 1. Le démarrage
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| SM01 | À quelle adresse envoyer la facture : à vous ou à votre comptabilité ? | Le destinataire de la facturation | la personne |
-| SM02 | Vos informations de facturation sont-elles les bonnes : raison sociale, adresse, numéro de TVA ? | Les mentions de la facture | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| SM01 | À quelle adresse envoyer la facture : à vous ou à votre comptabilité ? | Le destinataire de la facturation | la personne | ○ |
+| SM02 | Vos informations de facturation sont-elles les bonnes : raison sociale, adresse, numéro de TVA ? | Les mentions de la facture | la personne | ○ |
 
 ## 2. Le suivi
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| SM03 | Recevez-vous bien le point mensuel, et vous sert-il ? | Si le suivi mensuel est lu et utile | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| SM03 | Recevez-vous bien le point mensuel, et vous sert-il ? | Si le suivi mensuel est lu et utile | la personne | ● |
 
 ## 3. Le bilan
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| SM04 | Voulez-vous continuer seul avec les livrables, ou que l'abonnement démarre ? | La suite après l'audit | la personne |
-| SM05 | Qu'est-ce qui a fait la différence dans votre choix de prestataire ? | Ce qu'on garde ou qu'on ajuste dans l'offre, après une vente gagnée ou perdue | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| SM04 | Voulez-vous continuer seul avec les livrables, ou que l'abonnement démarre ? | La suite après l'audit | la personne | ★ |
+| SM05 | Qu'est-ce qui a fait la différence dans votre choix de prestataire ? | Ce qu'on garde ou qu'on ajuste dans l'offre, après une vente gagnée ou perdue | la personne | ● |
 
 ## Pièces à demander
 

@@ -7,16 +7,16 @@ le cadrage (CA06). Sujet encore mince : il grandit des questions qui auront serv
 
 ## 1. Ce que rapporte une vente
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| RT01 | Quel est votre panier moyen ? | Ce que rapporte une vente de plus, donc le gain chiffré | l'outil |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| RT01 | Quel est votre panier moyen ? | Ce que rapporte une vente de plus, donc le gain chiffré | l'outil | ★ |
 
 ## 2. Le temps libéré et le temps donné
 
-| # | Question | Ce qu'elle décide | D'abord |
-|---|---|---|---|
-| RT02 | À quoi servira le temps libéré, d'après le responsable de l'équipe ? | La part du temps libéré réemployée, terme du chiffrage | la personne |
-| RT03 | Combien d'heures chaque équipe peut-elle réellement donner au pilote, à la recette et à la formation ? | Les heures des équipes à compter dans le coût | la personne |
+| # | Question | Ce qu'elle décide | D'abord  Niveau |
+|---|---|---|---|---|
+| RT02 | À quoi servira le temps libéré, d'après le responsable de l'équipe ? | La part du temps libéré réemployée, terme du chiffrage | la personne | ● |
+| RT03 | Combien d'heures chaque équipe peut-elle réellement donner au pilote, à la recette et à la formation ? | Les heures des équipes à compter dans le coût | la personne | ○ |
 
 ## Pièces à demander
 

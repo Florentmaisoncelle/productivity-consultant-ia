@@ -7,7 +7,7 @@ Usage :
   python entretien.py base [--sujet support-client]
   python entretien.py preparer --base support-client --objectif "…" --role "dirigeante" [--entreprise "…"]
                                [--garder SC02,SC05,…] --sortie mission/sources/questionnaire-<objet>-<date>.md
-  python entretien.py ajouter --sujet support-client --partie 4 --question "…" --decide "…" [--dabord "la personne"]
+  python entretien.py ajouter --sujet support-client --partie 4 --question "…" --decide "…" [--dabord "la personne"] [--niveau ★|●|○]
   python entretien.py creer-sujet --sujet facturation --prefixe FA --titre "la facturation" --quand "…" --partie "…"
                                   --question "…" --decide "…" [--groupe "Servir ses clients" [--creer-groupe]]
   python entretien.py verifier
@@ -63,6 +63,9 @@ GUIDES_BASE = {
 # (le bouton « Passer » de la page d'entretien). Il en va de même pour l'agent en ligne du site : aucun nombre de questions n'est promis au visiteur, seul le nombre de messages reste borné par l'hôte, pour le coût.
 # Où chercher la réponse avant de poser la question : l'outil se lit, un document se demande, la personne répond.
 DABORD = ("l'outil", "un document", "la personne")
+# Le niveau d'une question (Florent, 08/12 : « que je vois mieux les questions plus importantes et moins importantes […]
+# que j'évite de poser des questions un peu de merde ») : ★ à poser, ● utile, ○ seulement si on a le temps.
+NIVEAUX = ("★", "●", "○")
 NUMERO = re.compile(r"([A-Z]{2,4})(\d{2,3})")
 TITRE_SUJET = "# Base de questions : "
 
@@ -116,7 +119,8 @@ def base(sujet, dossier=None):
             continue
         c = [x.strip() for x in ligne.strip().strip("|").split("|")]
         if len(c) >= 4 and NUMERO.fullmatch(c[0]):
-            sortie.append({"id": c[0], "partie": partie, "question": c[1], "decide": c[2], "dabord": c[3]})
+            sortie.append({"id": c[0], "partie": partie, "question": c[1], "decide": c[2], "dabord": c[3],
+                           "niveau": c[4] if len(c) >= 5 else ""})
     if not sortie:
         raise Erreur(f"{chemin.name} : aucune question lue (lignes « | SC01 | question | décision | d'abord | »)")
     ids = [q["id"] for q in sortie]
@@ -280,6 +284,8 @@ def verifier_base(dossier=None, skills=None):
                 ecarts.append(f"{q['id']} : « Ce qu'elle décide » est vide ; une question sans décision ne se pose pas")
             if q["dabord"] not in DABORD:
                 ecarts.append(f"{q['id']} : « D'abord » vaut {q['dabord']!r}, attendu {', '.join(DABORD)}")
+            if q["niveau"] not in NIVEAUX:
+                ecarts.append(f"{q['id']} : « Niveau » vaut {q['niveau']!r}, attendu {', '.join(NIVEAUX)}")
             e = _empreinte(q["question"])
             if e in vus:
                 ecarts.append(f"{q['id']} : même question que {vus[e]}")
@@ -303,11 +309,13 @@ def verifier_base(dossier=None, skills=None):
     return ecarts
 
 
-ENTETE_TABLEAU = ["| # | Question | Ce qu'elle décide | D'abord |", "|---|---|---|---|"]
+ENTETE_TABLEAU = ["| # | Question | Ce qu'elle décide | D'abord | Niveau |", "|---|---|---|---|---|"]
 
 
-def _ligne(numero, question, decide, dabord):
-    return f"| {numero} | {question} | {decide} | {dabord} |"
+def _ligne(numero, question, decide, dabord, niveau="●"):
+    if niveau not in NIVEAUX:
+        raise Erreur(f"« Niveau » : {', '.join(NIVEAUX)}")
+    return f"| {numero} | {question} | {decide} | {dabord} | {niveau} |"
 
 
 def _question_neuve(question, decide, dabord, dossier):
@@ -329,7 +337,7 @@ def _question_neuve(question, decide, dabord, dossier):
     return question, decide
 
 
-def ajouter(sujet, partie, question, decide, dabord="la personne", creer_partie=False, dossier=None):
+def ajouter(sujet, partie, question, decide, dabord="la personne", creer_partie=False, dossier=None, niveau="●"):
     """Range une question nouvelle à la fin d'une partie du sujet (son numéro ou son titre), avec le numéro suivant
     du sujet ; rend ce numéro. Refuse une question déjà présente dans toute la base (accents, casse et ponctuation
     mis à part), une décision vide, un « D'abord » inconnu, un tiret cadratin. Avec `creer_partie`, une partie
@@ -344,7 +352,7 @@ def ajouter(sujet, partie, question, decide, dabord="la personne", creer_partie=
     titres = [(i, m.group(1), m.group(2)) for i, l in enumerate(lignes)
               for m in [re.match(r"^## (\d+)\.\s*(.+?)\s*$", l)] if m]
     cible = [t for t in titres if str(partie).strip() == t[1] or _empreinte(str(partie)) == _empreinte(t[2])]
-    ligne = _ligne(numero, question, decide, dabord)
+    ligne = _ligne(numero, question, decide, dabord, niveau)
     if cible:
         debut = cible[0][0]
         fin = next((i for i in range(debut + 1, len(lignes)) if lignes[i].startswith("## ")), len(lignes))
@@ -404,7 +412,7 @@ def _place_du_sujet(lignes, groupe=None, creer_groupe=False):
 
 
 def creer_sujet(sujet, prefixe, titre, quand, partie, question, decide, dabord="la personne", intro="",
-                dossier=None, groupe=None, creer_groupe=False):
+                dossier=None, groupe=None, creer_groupe=False, niveau="●"):
     """Ouvre un sujet qui manque, avec la question qui le fait naître : son fichier, sa première partie, et sa ligne
     dans l'index des sujets du README, à la fin du groupe `groupe` (par défaut le dernier groupe de « Ce que veut le
     client » ; un groupe qui n'existe pas se refuse, sauf avec `creer_groupe`). Les questions suivantes s'y rangent
@@ -428,7 +436,7 @@ def creer_sujet(sujet, prefixe, titre, quand, partie, question, decide, dabord="
     texte = [f"{TITRE_SUJET}{titre}", "", (intro.strip() or f"Quand l'objectif touche à {titre}.") +
              " Un questionnaire préparé part d'ici et du cadrage (`cadrage`), garde les questions utiles, et "
              "n'adapte que ce qui change pour l'entreprise.", "", f"## 1. {partie.strip()}", ""] \
-        + ENTETE_TABLEAU + [_ligne(f"{prefixe}01", question, decide, dabord)]
+        + ENTETE_TABLEAU + [_ligne(f"{prefixe}01", question, decide, dabord, niveau)]
     readme = pathlib.Path(dossier) / "README.md"
     lignes = _lire(readme).splitlines()
     rang, avant = _place_du_sujet(lignes, groupe, creer_groupe)
@@ -1112,6 +1120,7 @@ def main(argv):
     a.add_argument("--question", required=True)
     a.add_argument("--decide", required=True, help="ce que la réponse décide")
     a.add_argument("--dabord", default="la personne", choices=DABORD)
+    a.add_argument("--niveau", default="●", choices=NIVEAUX)
     a.add_argument("--creer-partie", action="store_true", help="ouvrir la partie si elle n'existe pas")
     a = sp.add_parser("creer-sujet", help="ouvrir un sujet qui manque, avec sa première question")
     a.add_argument("--sujet", required=True)
@@ -1122,6 +1131,7 @@ def main(argv):
     a.add_argument("--question", required=True)
     a.add_argument("--decide", required=True)
     a.add_argument("--dabord", default="la personne", choices=DABORD)
+    a.add_argument("--niveau", default="●", choices=NIVEAUX)
     a.add_argument("--intro", default="")
     a.add_argument("--groupe", help="le groupe (#### …) du README où ranger le sujet ; par défaut le dernier groupe de "
                                     "« Ce que veut le client »")
@@ -1161,10 +1171,10 @@ def main(argv):
             sortie.write_text(preparer(args.base, args.objectif, args.role, args.entreprise, garder), encoding="utf-8")
             print(sortie)
         elif args.commande == "ajouter":
-            print(ajouter(args.sujet, args.partie, args.question, args.decide, args.dabord, args.creer_partie))
+            print(ajouter(args.sujet, args.partie, args.question, args.decide, args.dabord, args.creer_partie, niveau=args.niveau))
         elif args.commande == "creer-sujet":
             print(creer_sujet(args.sujet, args.prefixe, args.titre, args.quand, args.partie, args.question,
-                              args.decide, args.dabord, args.intro, groupe=args.groupe,
+                              args.decide, args.dabord, args.intro, groupe=args.groupe, niveau=args.niveau,
                               creer_groupe=args.creer_groupe))
         elif args.commande == "verifier":
             ecarts = verifier_base()

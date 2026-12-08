@@ -103,6 +103,10 @@ traverse ; ce que veut le client se choisit selon l'objectif de la demande.
 3. **Chercher chaque réponse avant de la demander**, là où « D'abord » le dit : **l'outil** se lit soi-même, en
    lecture seule (`auditer-processus`, étape 2) ; **un document** se demande ; **la personne** se pose. Une
    réponse sûre ne se redemande pas, une réponse incertaine se fait confirmer, une réponse absente se demande.
+   **Le niveau** (dernière colonne, Florent, 08/12) dit quoi garder quand le temps manque : **★ à poser**, sa
+   réponse change l'offre, le prix, le périmètre ou la décision ; **● utile** une fois le sujet ouvert ; **○ si le
+   temps**, un détail qu'on lit souvent soi-même ou qui viendra avec les accès. Pilotage met les ★ en avant et
+   grise les ○ ; une question neuve entre en ● (`ajouter --niveau`).
 4. **Préparer le questionnaire** : `entretien.py preparer --base <sujet> --garder XX01,XX02,…` en tire le
    brouillon, toutes les questions utiles, à valider avant l'entretien (`references/questionnaire-prepare.md`).
 5. **Au premier contact, deux questions au plus** : celles qui changent le périmètre, le coût ou les conditions
