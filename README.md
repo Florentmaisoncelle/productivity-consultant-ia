@@ -1,3 +1,5 @@
+> **Déménagé le 12/12/2026** : ce pack vit désormais dans le dépôt privé `gerer-son-entreprise`, système `automatiser-son-entreprise`. La version gratuite reste publiée dans `zerogravity-skills`. Ce dépôt est archivé (lecture seule).
+
 # consultant-ia
 
 **Le pack du consultant IA et automatisation : décider, puis mesurer.** Neuf compétences
