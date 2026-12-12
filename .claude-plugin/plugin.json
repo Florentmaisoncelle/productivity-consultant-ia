@@ -1,12 +1,27 @@
 {
   "name": "consultant-ia",
   "description": "Le pack du consultant IA et automatisation, décider, puis mesurer : neuf compétences, plus un routeur de stratégie, un module CRM (audit, bilan priorisé et cahier des charges, avec son agent d'audit), un module de déploiement d'un assistant IA dans une équipe (plan, charte, dossier de conformité, pilotage) et un entretien guidé par IA (l'IA mène l'entretien par écrit quand le consultant n'est pas là, y compris en ligne devant un visiteur, et rend la note au format du pack), et deux portes d'entrée. On part d'un besoin, et le pack enchaîne cadrage, audit du processus, exigences, solutions comparées, rentabilité, spécification, plan ; la construction, la recette et la mise en service sont au pack Créer un agent IA, puis le pack mesure le gain réel. Ou l'on part d'aucun besoin : il cartographie les tâches de l'entreprise, les trie et rend un portefeuille de cas d'usage chiffrés. Chaque nombre porte son statut, l'humain tranche à chaque étape, et rien ne touche un outil réel sans la validation de l'action précise.",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "author": {
     "name": "Florent Maisoncelle"
   },
   "homepage": "https://github.com/Gremelinn0/productivity-consultant-ia",
   "repository": "https://github.com/Gremelinn0/productivity-consultant-ia",
   "license": "MIT",
-  "keywords": ["consulting", "automation", "ai", "process-improvement", "use-cases", "roi", "prd", "testing", "rollout", "benefits-measurement"]
+  "keywords": [
+    "consulting",
+    "automation",
+    "ai",
+    "process-improvement",
+    "use-cases",
+    "roi",
+    "prd",
+    "testing",
+    "rollout",
+    "benefits-measurement"
+  ],
+  "dependencies": [
+    "entretenir-son-systeme",
+    "creer-un-agent-ia"
+  ]
 }
