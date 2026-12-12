@@ -238,7 +238,7 @@ que la mission utilise, et n'autoriser un connecteur que source par source, en l
 Une seule commande, dans un terminal : elle ajoute le dépôt, installe le pack et ses deux packs compagnons (Entretenir son système, Créer un agent IA).
 
 ```bash
-claude plugin install consultant-ia --marketplace https://github.com/Gremelinn0/productivity-consultant-ia.git
+claude plugin install consultant-ia --marketplace Gremelinn0/productivity-consultant-ia
 ```
 
 Puis, dans Claude Code : `/consultant-ia:implementer-l-ia-en-entreprise`.
