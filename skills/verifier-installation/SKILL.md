@@ -9,7 +9,7 @@ description: >-
 metadata:
   scope: "pack consultant-ia : le poste sur lequel la boucle complète va tourner"
   owns: "la vérification de ce que la boucle appelle, et le geste d'installation de chaque manque"
-  consumes: "les workflow.json de router-implementer-l-ia-en-entreprise et router-conseiller-une-mission-ia ; la carte de router-entretenir-son-systeme ; installed_plugins.json, les plugins du compte claude.ai, les catalogues connus"
+  consumes: "les workflow.json de la porte de la boucle (implementer-l-ia-en-entreprise) et du conseil (router-conseiller-une-mission-ia) ; la carte du pack Entretenir son système ; installed_plugins.json, les plugins du compte claude.ai, les catalogues connus"
 ---
 
 <!-- capitaliser:squelette-v1 -->
@@ -39,7 +39,7 @@ avec sa commande d'installation.
 2. **Chercher où Claude Code charge vraiment** : la bibliothèque (`~/.claude/skills`), le projet (`.claude/skills`),
    les plugins installés (`installed_plugins.json`), les plugins du compte claude.ai (synchronisés par l'application).
 3. **Un manque reçoit son geste** : `/plugin marketplace add <dépôt>` puis `/plugin install <plugin>@<catalogue>`,
-   calculé depuis les catalogues connus ; introuvable → `/skill-finder`.
+   calculé depuis les catalogues connus ; introuvable : chercher son dépôt d'origine (catalogue officiel des plugins, GitHub).
 4. **Un plugin maison en retard se dit** : pour un catalogue à un seul plugin, le commit installé est comparé à la tête
    du dépôt (`git ls-remote`). Un catalogue à plusieurs plugins n'est pas comparé : sa tête bouge pour les autres.
 5. **Ce que le script ne voit pas, l'agent le confirme** : les compétences fournies par Claude Code ou par le compte
@@ -72,6 +72,6 @@ compétences appelées, celles qui répondent, les manques et leur geste. La bou
 
 | Demande | Va à |
 |---|---|
-| Trouver une compétence qui n'existe nulle part | `/skill-finder` |
+| Trouver une compétence qui n'existe nulle part | le catalogue officiel des plugins, ou GitHub |
 | Publier le pack et sa commande d'installation | la session Marketplace (dépôt `zerogravity-skills`) |
-| Dérouler la boucle complète | `/router-implementer-l-ia-en-entreprise` |
+| Dérouler la boucle complète | `/consultant-ia:implementer-l-ia-en-entreprise` |

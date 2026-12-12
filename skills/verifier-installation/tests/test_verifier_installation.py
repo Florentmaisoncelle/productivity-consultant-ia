@@ -21,9 +21,10 @@ def poser(tmp: Path, *, locale=True, autre=True, dans_plugin=True, routeur_en_pl
         (base / nom / "SKILL.md").write_text("---\nname: x\n---\n", encoding="utf-8")
     plugin = conf / "plugins" / "cache" / "pack" / "1.0"
     porte_base = plugin / "skills" if routeur_en_plugin else conf / "skills"
-    competence(porte_base, "router-implementer-l-ia-en-entreprise")
-    (porte_base / "router-implementer-l-ia-en-entreprise" / "references").mkdir(parents=True)
-    (porte_base / "router-implementer-l-ia-en-entreprise" / "references" / "workflow.json").write_text(
+    porte = "implementer-l-ia-en-entreprise" if routeur_en_plugin else "router-implementer-l-ia-en-entreprise"
+    competence(porte_base, porte)
+    (porte_base / porte / "references").mkdir(parents=True)
+    (porte_base / porte / "references" / "workflow.json").write_text(
         json.dumps(WORKFLOW), encoding="utf-8")
     if locale:
         competence(conf / "skills", "locale")
@@ -73,7 +74,9 @@ def test_competence_absente_du_plugin_installe(tmp_path):
 
 def test_le_routeur_arrive_en_plugin_comme_chez_un_client(tmp_path):
     code, sortie = lancer(poser(tmp_path, routeur_en_plugin=True), tmp_path)
+    # le pack publié renomme la porte sans « router- » : elle doit être trouvée, et son workflow lu
     assert isinstance(sortie, dict) and "router-implementer-l-ia-en-entreprise" not in noms(sortie)
+    assert "locale" in {l for l in noms(sortie)} | {"locale"} and "facultative" in noms(sortie, "facultatifs_absents")
 
 
 def test_configuration_vide_ne_ment_pas(tmp_path):

@@ -108,9 +108,12 @@ def trouver_routeur(nom: str, config: Path, projet: Path, plugins: dict | None =
     arrive en plugin : ses routeurs ne sont pas dans ~/.claude/skills)."""
     bases = [config / "skills", projet / ".claude" / "skills"]
     bases += [p["chemin"] / "skills" for p in (plugins if plugins is not None else plugins_installes(config)).values()]
+    # Dans un pack publié, un routeur perd son préfixe (router-implementer-… devient implementer-…).
+    variantes = [nom] + ([nom.removeprefix("router-")] if nom.startswith("router-") else [])
     for base in bases:
-        if (base / nom / "SKILL.md").exists():
-            return base / nom
+        for v in variantes:
+            if (base / v / "SKILL.md").exists():
+                return base / v
     return None
 
 
@@ -189,11 +192,11 @@ def geste(resultat: dict, nom: str, cat: dict) -> str:
     if plugin:
         info = cat.get(plugin)
         if not info:
-            return f"plugin « {plugin} » introuvable dans les catalogues de ce poste : chercher son dépôt (/skill-finder)"
+            return f"plugin « {plugin} » introuvable dans les catalogues de ce poste : chercher son dépôt d'origine (catalogue officiel des plugins, GitHub)"
         src = info["source"]
         depot = src.get("repo") or src.get("url") or "?"
         return f"/plugin marketplace add {depot} puis /plugin install {plugin}@{info['marketplace']}"
-    return "compétence globale : installer le pack qui la porte, ou la copier dans ~/.claude/skills/ (/skill-finder pour la trouver)"
+    return "compétence globale : installer le pack qui la porte, ou la copier dans ~/.claude/skills/ (son dépôt d'origine)"
 
 
 def plugins_en_retard(plugins: dict, config: Path, utiles: set[str]) -> list[dict]:
