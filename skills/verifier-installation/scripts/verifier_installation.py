@@ -86,6 +86,23 @@ def plugins_installes(config: Path) -> dict[str, dict]:
     return sortie
 
 
+def plugins_desactives(config: Path, projet: Path) -> set[str]:
+    """Les plugins installés mais éteints (`enabledPlugins` à false) : Claude Code ne les charge pas.
+    Mesuré le 12/12 : superpowers, agent-skills et champion-kit étaient comptés présents alors qu'éteints."""
+    eteints: set[str] = set()
+    for f in (config / "settings.json", projet / ".claude" / "settings.json"):
+        if f.exists():
+            try:
+                for cle, actif in json.loads(f.read_text(encoding="utf-8")).get("enabledPlugins", {}).items():
+                    if actif is False:
+                        eteints.add(cle.partition("@")[0])
+                    elif actif is True:
+                        eteints.discard(cle.partition("@")[0])
+            except json.JSONDecodeError:
+                continue
+    return eteints
+
+
 def catalogues(config: Path) -> dict[str, dict]:
     """nom du plugin -> {marketplace, source} d'après les catalogues connus de ce poste."""
     sortie: dict[str, dict] = {}
@@ -176,6 +193,8 @@ def verifier(nom: str, config: Path, projet: Path, plugins: dict) -> dict:
         p = plugins.get(plugin)
         if p is None:
             return {"etat": "plugin absent", "plugin": plugin}
+        if p.get("eteint"):
+            return {"etat": "plugin désactivé", "plugin": plugin}
         racine = p["chemin"]
         if (racine / "skills" / comp / "SKILL.md").exists() or (racine / "commands" / f"{comp}.md").exists():
             return {"etat": "ok", "plugin": plugin, **({"fourni": "compte claude.ai"} if p.get("synchro") else {})}
@@ -187,6 +206,8 @@ def verifier(nom: str, config: Path, projet: Path, plugins: dict) -> dict:
 
 def geste(resultat: dict, nom: str, cat: dict) -> str:
     plugin = resultat.get("plugin")
+    if resultat["etat"] == "plugin désactivé":
+        return f"/plugin enable {plugin} (installé mais éteint dans les réglages)"
     if resultat["etat"] == "absente du plugin installé":
         return f"/plugin marketplace update puis /plugin update {plugin} (la version installée n'a pas « {nom.split(':')[1]} »)"
     if plugin:
@@ -243,6 +264,9 @@ def main() -> int:
               " puis /plugin install consultant-ia@consultant-ia).")
         return 2
     plugins, cat = plugins_installes(config), catalogues(config)
+    for nom in plugins_desactives(config, projet):
+        if nom in plugins:
+            plugins[nom]["eteint"] = True
     lignes = []
     for nom in sorted(appels):
         r = verifier(nom, config, projet, plugins)
@@ -256,7 +280,7 @@ def main() -> int:
     facultatifs = [l for l in lignes if l["etat"] != "ok" and not l["indispensable"]]
 
     if a.json:
-        print(json.dumps({"config": str(config), "appels": len(lignes), "manques": manques, "facultatifs_absents": facultatifs,
+        print(json.dumps({"config": str(config), "appels": len(lignes), "manques": manques, "facultatifs_absents": facultatifs, "lignes": lignes,
                           "retards": retards, "ok": not manques and not retards}, ensure_ascii=False, indent=1))
     else:
         print(f"Étape 0 · vérifier l'installation ({config})")

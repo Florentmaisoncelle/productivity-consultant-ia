@@ -83,3 +83,11 @@ def test_configuration_vide_ne_ment_pas(tmp_path):
     (tmp_path / "vide").mkdir()
     code, sortie = lancer(tmp_path / "vide", tmp_path)
     assert code == 2
+
+
+def test_plugin_eteint_n_est_pas_present(tmp_path):
+    conf = poser(tmp_path)
+    (conf / "settings.json").write_text(json.dumps({"enabledPlugins": {"pack@m": False}}), encoding="utf-8")
+    code, sortie = lancer(conf, tmp_path)
+    m = [x for x in sortie["manques"] if x["nom"] == "pack:dans-plugin"][0]
+    assert m["etat"] == "plugin désactivé" and "/plugin enable pack" in m["geste"]
