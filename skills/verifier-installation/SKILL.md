@@ -36,6 +36,10 @@ avec sa commande d'installation.
    compétence de chaque étape, la première de chaque tâche (« par défaut ») et chaque `/commande` citée dans une règle
    sont **indispensables** ; les « autres choix » sont facultatifs (la boucle tourne sans eux) ; une compétence de
    projet (`projet`) est privée et n'est jamais attendue chez un client.
+   **Chez un client, n'est indispensable que ce que le pack installe** (le plugin qui porte la porte, plus ses
+   `dependencies`) : un plugin tiers ou une compétence personnelle de l'auteur devient « autre choix », avec le geste
+   pour l'ajouter. Un nom préfixé par un plugin hors du pack, dont la compétence est pourtant dans le pack, est un
+   « ancien préfixe » : un défaut du workflow, signalé comme tel (règle du 12/12).
 2. **Chercher où Claude Code charge vraiment** : la bibliothèque (`~/.claude/skills`), le projet (`.claude/skills`),
    les plugins installés (`installed_plugins.json`), les plugins du compte claude.ai (synchronisés par l'application).
 3. **Un manque reçoit son geste** : `/plugin marketplace add <dépôt>` puis `/plugin install <plugin>@<catalogue>`,

@@ -91,3 +91,40 @@ def test_plugin_eteint_n_est_pas_present(tmp_path):
     code, sortie = lancer(conf, tmp_path)
     m = [x for x in sortie["manques"] if x["nom"] == "pack:dans-plugin"][0]
     assert m["etat"] == "plugin désactivé" and "/plugin enable pack" in m["geste"]
+
+
+def poser_pack(tmp: Path, *, ancien_prefixe=False) -> Path:
+    """Un poste client : la porte arrive dans le plugin « pack », qui déclare « dep » en dépendance."""
+    conf = tmp / "conf"
+    pack, dep = conf / "plugins" / "cache" / "pack", conf / "plugins" / "cache" / "dep"
+    def comp(base, nom):
+        (base / "skills" / nom).mkdir(parents=True, exist_ok=True)
+        (base / "skills" / nom / "SKILL.md").write_text("x", encoding="utf-8")
+    for n in ("implementer-l-ia-en-entreprise", "router-conseiller-une-mission-ia", "dans-le-pack"):
+        comp(pack, n)
+    comp(dep, "router-entretenir-son-systeme")
+    (pack / ".claude-plugin").mkdir(parents=True)
+    (pack / ".claude-plugin" / "plugin.json").write_text(json.dumps({"name": "pack", "dependencies": ["dep"]}), encoding="utf-8")
+    wf = {"etapes": [{"n": 1, "competences": [], "regle": "", "taches": [
+        {"titre": "a", "competences": [{"nom": "vieux:dans-le-pack" if ancien_prefixe else "pack:dans-le-pack"}]},
+        {"titre": "b", "competences": [{"nom": "tiers:outil"}]},
+        {"titre": "c", "competences": [{"nom": "bmad-personnelle"}]},
+        {"titre": "d", "competences": [{"nom": "absente-du-pack-mais-nue"}]},
+    ]}]}
+    (pack / "skills" / "implementer-l-ia-en-entreprise" / "references").mkdir()
+    (pack / "skills" / "implementer-l-ia-en-entreprise" / "references" / "workflow.json").write_text(json.dumps(wf), encoding="utf-8")
+    (conf / "plugins" / "installed_plugins.json").write_text(json.dumps({"plugins": {
+        "pack@m": [{"installPath": str(pack)}], "dep@m": [{"installPath": str(dep)}]}}), encoding="utf-8")
+    return conf
+
+
+def test_poste_client_vierge_zero_indispensable_hors_pack(tmp_path):
+    code, sortie = lancer(poser_pack(tmp_path), tmp_path)
+    assert sortie["manques"] == [] and code == 0
+    assert {"tiers:outil", "bmad-personnelle"} <= noms(sortie, "facultatifs_absents")
+
+
+def test_ancien_prefixe_reste_un_defaut(tmp_path):
+    code, sortie = lancer(poser_pack(tmp_path, ancien_prefixe=True), tmp_path)
+    m = [x for x in sortie["manques"] if x["nom"] == "vieux:dans-le-pack"][0]
+    assert m["etat"] == "ancien préfixe" and "pack:dans-le-pack" in m["geste"]
