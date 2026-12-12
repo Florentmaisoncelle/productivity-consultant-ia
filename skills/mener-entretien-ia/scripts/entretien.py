@@ -63,8 +63,8 @@ GUIDES_BASE = {
 # (le bouton « Passer » de la page d'entretien). Il en va de même pour l'agent en ligne du site : aucun nombre de questions n'est promis au visiteur, seul le nombre de messages reste borné par l'hôte, pour le coût.
 # Où chercher la réponse avant de poser la question : l'outil se lit, un document se demande, la personne répond.
 DABORD = ("l'outil", "un document", "la personne")
-# Le niveau d'une question (Florent, 08/12 : « que je vois mieux les questions plus importantes et moins importantes […]
-# que j'évite de poser des questions un peu de merde ») : ★ à poser, ● utile, ○ seulement si on a le temps.
+# Le niveau d'une question, pour voir les plus importantes d'abord et ne pas poser les inutiles :
+# ★ à poser, ● utile, ○ seulement si on a le temps.
 NIVEAUX = ("★", "●", "○")
 NUMERO = re.compile(r"([A-Z]{2,4})(\d{2,3})")
 TITRE_SUJET = "# Base de questions : "
